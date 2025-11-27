@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vinyl Dreams — Loja</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Vinyl Dreams</h1>
+
+    <nav>
+  <ul>
+    <li><a href="index.html">Início</a></li>
+    <li><a href="#sobre-nos">Sobre Nós</a></li>
+   <li class="dropdown">
+      <a href="#" id="generos-toggle">Gêneros ▼</a>
+      <ul class="dropdown-menu" id="menu-generos"> <li><a href="#" class="filtrar" data-genre="rock">Rock</a></li>
+        <li><a href="#" class="filtrar" data-genre="mpb">MPB</a></li>
+        <li><a href="#" class="filtrar" data-genre="pop">Pop</a></li>
+        <li><a href="#" class="filtrar" data-genre="hiphop">Hip-Hop</a></li>
+        <li><a href="#" class="filtrar" data-genre="forro">Forró</a></li>
+        <li><a href="#" id="mostrar-todos">Mostrar todos</a></li>
+      </ul>
+    </li>
+    <li><a href="#produtos">Discos</a></li>
+    <li><a href="#" id="carrinho-btn"> Carrinho (<span id="contador">0</span>)</a></li>
+    
+    <li><a href="#" id="abrir-login-btn">Entrar / Cadastro</a></li>
+    
+    <li class="dropdown" id="menu-cliente" style="display: none;">
+      <a href="#" id="nome-cliente-link">Olá, [Nome] ▼</a>
+      <ul class="dropdown-menu" id="menu-cliente-opcoes">
+        <li><a href="#" id="btn-ver-dados">Ver Meus Dados</a></li>
+        <li><a href="#" id="btn-logout">Sair da Conta</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </header>
+
+<section id="hero">
+    <div class="hero-content">
+        
+        <img src="img/vinil.gif" alt="Vinil Girando" id="gif-vinil">
+        
+        <div>
+            <h2>Entre no universo sonoro da música</h2>
+            <p>Vinis exclusivos, design retrô e som autêntico.</p>
+        </div>
+    </div>
+</section>
+
+  <main id="produtos">
+    <h2>Discos em Destaque</h2>
+    <div class="grade-produtos">
+
+      <div class="produto" data-genre="pop">
+        <img src="img/imagem2.png" alt="Chromatica">
+        <h3>Lady Gaga - Chromatica</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="Chromatica" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/imagem5.png" alt="Born This Way">
+        <h3>Lady Gaga - Born This Way</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="Born This Way" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rnb">
+        <img src="img/imagem3.jpg" alt="After Hours">
+        <h3>The Weeknd - After Hours</h3>
+        <p>R$ 229,90</p>
+        <button class="adicionar" data-nome="After Hours" data-preco="229.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/imagem4.png" alt="Dawn FM">
+        <h3>The Weeknd - Dawn FM</h3>
+        <p>R$ 239,90</p>
+        <button class="adicionar" data-nome="Dawn FM" data-preco="239.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="hiphop">
+        <img src="img/imagem6.png" alt="DON’T TAP THE GLASS">
+        <h3>Tyler, The Creator - DON’T TAP THE GLASS</h3>
+        <p>R$ 219,90</p>
+        <button class="adicionar" data-nome="DON’T TAP THE GLASS" data-preco="219.90">Adicionar ao Carrinho</button>
+      </div>
+      
+      <div class="produto" data-genre="country">
+        <img src="img/imagem7.jpg" alt="Cowboy Carter">
+        <h3>Beyoncé - Cowboy Carter</h3>
+        <p>R$ 229,90</p>
+        <button class="adicionar" data-nome="Cowboy Carter" data-preco="229.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rnb">
+        <img src="img/img29.jpg" alt="Dangerously in Love">
+        <h3>Beyoncé - Dangerously in Love</h3>
+        <p>R$ 209,90</p>
+        <button class="adicionar" data-nome="Dangerously in Love" data-preco="209.90">Adicionar ao Carrinho</button>
+      </div>
+      
+      <div class="produto" data-genre="pop">
+        <img src="img/imagem8.png" alt="Short n’ Sweet">
+        <h3>Sabrina Carpenter - Short n’ Sweet</h3>
+        <p>R$ 179,90</p>
+        <button class="adicionar" data-nome="Short n’ Sweet" data-preco="179.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/imagem9.png"Norman Fucking Rockwell!">
+        <h3>Lana Del Rey - Norman Fucking Rockwell!</h3>
+        <p>R$ 219,90</p>
+        <button class="adicionar" data-nome="Norman Fucking Rockwell!" data-preco="219.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/imagem10.png" alt="Midnight Sun">
+        <h3>Zara Larsson - Midnight Sun</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="Midnight Sun" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rnb">
+        <img src="img/imagem11.png" alt="The Miseducation of Lauryn Hill">
+        <h3>Lauryn Hill - The Miseducation of Lauryn Hill</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="The Miseducation of Lauryn Hill" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/imagem12.png" alt="Anti">
+        <h3>Rihanna - Anti</h3>
+        <p>R$ 209,90</p>
+        <button class="adicionar" data-nome="Anti" data-preco="209.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rnb">
+        <img src="img/imagem13.png" alt="SOS">
+        <h3>SZA - SOS</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="SOS" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/imagem14.png" alt="Planet Her">
+        <h3>Doja Cat - Planet Her</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="Planet Her" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/img20.jpeg" alt="GNARLY">
+        <h3>KATSEYE - GNARLY</h3>
+        <p>R$ 179,90</p>
+        <button class="adicionar" data-nome="GNARLY" data-preco="179.90">Adicionar ao Carrinho</button>
+      </div>
+      
+      <div class="produto" data-genre="pop">
+        <img src="img/img23.jpg" alt="BRAT">
+        <h3>Charli XCX - BRAT</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="BRAT" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/img21.jpg" alt="This is For">
+        <h3>Twice - This is For</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="This is For" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+
+
+      <div class="produto" data-genre="rock">
+        <img src="img/img25.jpg" alt="Fallen">
+        <h3>Evanescence - Fallen</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="Fallen" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/img26.jpg" alt="In the Zone">
+        <h3>Britney Spears - In the Zone</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="In the Zone" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/img27.jpg" alt="Fancy That">
+        <h3>PinkPantheress - Fancy That</h3>
+        <p>R$ 179,90</p>
+        <button class="adicionar" data-nome="Fancy That" data-preco="179.90">Adicionar ao Carrinho</button>
+      </div>
+      
+      <div class="produto" data-genre="pop">
+        <img src="img/img30.jpg" alt="New Jeans (EP)">
+        <h3>NewJeans - New Jeans (EP)</h3>
+        <p>R$ 169,90</p>
+        <button class="adicionar" data-nome="New Jeans (EP)" data-preco="169.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/img31.jpg" alt="Supermarket">
+        <h3>Saynow - Supermarket</h3>
+        <p>R$ 179,90</p>
+        <button class="adicionar" data-nome="Supermarket" data-preco="179.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rnb">
+        <img src="img/img32.jpg" alt="Never Say Never">
+        <h3>Brandy - Never Say Never</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="Never Say Never" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rnb">
+        <img src="img/img33.jpg" alt="The Writing’s on the Wall">
+        <h3>Destiny’s Child - The Writing’s on the Wall</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="The Writing’s on the Wall" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+      
+      <div class="produto" data-genre="pop">
+        <img src="img/img39.jpg" alt="Future Nostalgia">
+        <h3>Dua Lipa - Future Nostalgia</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="Future Nostalgia" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+      
+      <div class="produto" data-genre="pop">
+        <img src="img/img56.jpg" alt="One of the Boys">
+        <h3>Katy Perry - One of the Boys</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="One of the Boys" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/img57.jpg" alt="GUTS">
+        <h3>Olivia Rodrigo - GUTS</h3>
+        <p>R$ 179,90</p>
+        <button class="adicionar" data-nome="GUTS" data-preco="179.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/img58.jpg" alt="Be the Cowboy">
+        <h3>Mitski - Be the Cowboy</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="Be the Cowboy" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rnb">
+        <img src="img/img59.jpg"Red Moon in Venus">
+        <h3>Kali Uchis - Red Moon in Venus</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="Red Moon in Venus" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/img60.jpg" alt="Vai Passar Mal">
+        <h3>Pabllo Vittar - Vai Passar Mal</h3>
+        <p>R$ 169,90</p>
+        <button class="adicionar" data-nome="Vai Passar Mal" data-preco="169.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/img61.jpg" alt="Bang">
+        <h3>Anitta - Bang</h3>
+        <p>R$ 179,90</p>
+        <button class="adicionar" data-nome="Bang" data-preco="179.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rnb">
+        <img src="img/img54.jpg" alt="The Best of Sade">
+        <h3>Sade - The Best of Sade</h3>
+        <p>R$ 219,90</p>
+        <button class="adicionar" data-nome="The Best of Sade" data-preco="219.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rnb">
+        <img src="img/img75.jpg" alt="Back to Black">
+        <h3>Amy Winehouse - Back to Black</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="Back to Black" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="hiphop">
+        <img src="img/img34.jpg" alt="Evom">
+        <h3>Veigh - Evom</h3>
+        <p>R$ 169,90</p>
+        <button class="adicionar" data-nome="Evom" data-preco="169.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="hiphop">
+        <img src="img/img35.jpg" alt="Malvatrem">
+        <h3>Slipmami - Malvatrem</h3>
+        <p>R$ 159,90</p>
+        <button class="adicionar" data-nome="Malvatrem" data-preco="159.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="hiphop">
+        <img src="img/img36.jpg" alt="Terapia">
+        <h3>Ebony - Terapia</h3>
+        <p>R$ 169,90</p>
+        <button class="adicionar" data-nome="Terapia" data-preco="169.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="hiphop">
+        <img src="img/img37.jpg" alt="ICARUS">
+        <h3>BK’ - ICARUS</h3>
+        <p>R$ 179,90</p>
+        <button class="adicionar" data-nome="ICARUS" data-preco="179.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="hiphop">
+        <img src="img/img38.jpg" alt="Taurus, Vol. 2">
+        <h3>Duquesa - Taurus, Vol. 2</h3>
+        <p>R$ 159,90</p>
+        <button class="adicionar" data-nome="Taurus, Vol. 2" data-preco="159.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="mpb">
+        <img src="img/img40.jpg" alt="Música para Churrasco">
+        <h3>Seu Jorge - Música para Churrasco</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="Música para Churrasco" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="mpb">
+        <img src="img/img41.jpg" alt="Rita Lee (1979)">
+        <h3>Rita Lee - Rita Lee (1979)</h3>
+        <p>R$ 209,90</p>
+        <button class="adicionar" data-nome="Rita Lee (1979)" data-preco="209.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="mpb">
+        <img src="img/img42.jpg" alt="Djavan (1989)">
+        <h3>Djavan - Djavan (1989)</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="Djavan (1989)" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="mpb">
+        <img src="img/img43.jpg" alt="Essa Boneca Tem Manual">
+        <h3>Vanessa da Mata - Essa Boneca Tem Manual</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="Essa Boneca Tem Manual" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+      
+      <div class="produto" data-genre="mpb">
+        <img src="img/img44.jpg" alt="A Paixão Tem Memória">
+        <h3>Alcione - A Paixão Tem Memória</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="A Paixão Tem Memória" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="forro">
+        <img src="img/img45.jpg" alt="Déjà Vu (compilações)">
+        <h3>Banda Déjà Vu - Déjà Vu (compilações)</h3>
+        <p>R$ 169,90</p>
+        <button class="adicionar" data-nome="Déjà Vu (compilações)" data-preco="169.90">Adicionar ao Carrinho</button>
+      </div>
+      
+      <div class="produto" data-genre="forro">
+        <img src="img/img46.jpg" alt="Mágica">
+        <h3>Calcinha Preta - Mágica</h3>
+        <p>R$ 179,90</p>
+        <button class="adicionar" data-nome="Mágica" data-preco="179.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="forro">
+        <img src="img/img47.jpg" alt="Banda Calypso, Vol. 1">
+        <h3>Banda Calypso - Banda Calypso, Vol. 1</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="Banda Calypso, Vol. 1" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rock">
+        <img src="img/img48.jpg" alt="Mamonas Assassinas">
+        <h3>Mamonas Assassinas - Mamonas Assassinas</h3>
+        <p>R$ 209,90</p>
+        <button class="adicionar" data-nome="Mamonas Assassinas" data-preco="209.90">Adicionar ao Carrinho</button>
+      </div>
+      
+
+
+      <div class="produto" data-genre="rock">
+        <img src="img/img49.jpg" alt="Highway to Hell">
+        <h3>AC/DC - Highway to Hell</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="Highway to Hell" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rock">
+        <img src="img/img50.jpg" alt="Master of Puppets">
+        <h3>Metallica - Master of Puppets</h3>
+        <p>R$ 219,90</p>
+        <button class="adicionar" data-nome="Master of Puppets" data-preco="219.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rock">
+        <img src="img/img51.jpg" alt="Nevermind">
+        <h3>Nirvana - Nevermind</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="Nevermind" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rock">
+        <img src="img/img56.jpg" alt="Grace">
+        <h3>Jeff Buckley - Grace</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="Grace" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+      
+      <div class="produto" data-genre="rock">
+        <img src="img/img53.jpg" alt="Dynasty">
+        <h3>KISS - Dynasty</h3>
+        <p>R$ 209,90</p>
+        <button class="adicionar" data-nome="Dynasty" data-preco="209.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rock">
+        <img src="img/img65.jpg"Songs from the Big Chair">
+        <h3>Tears for Fears - Songs from the Big Chair</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="Songs from the Big Chair" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rock">
+        <img src="img/img72.jpg" alt="American Idiot">
+        <h3>Green Day - American Idiot</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="American Idiot" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rock">
+        <img src="img/img73.jpg" alt="Abbey Road">
+        <h3>The Beatles - Abbey Road</h3>
+        <p>R$ 229,90</p>
+        <button class="adicionar" data-nome="Abbey Road" data-preco="229.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/img74.jpg" alt="The Best Damn Thing">
+        <h3>Avril Lavigne - The Best Damn Thing</h3>
+        <p>R$ 179,90</p>
+        <button class="adicionar" data-nome="The Best Damn Thing" data-preco="179.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rock">
+        <img src="img/img71.jpg" alt="Results May Vary">
+        <h3>Limp Bizkit - Results May Vary</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="Results May Vary" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="hiphop">
+        <img src="img/img55.jpg" alt="All Eyez on Me">
+        <h3>2Pac - All Eyez on Me</h3>
+        <p>R$ 239,90</p>
+        <button class="adicionar" data-nome="All Eyez on Me" data-preco="239.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="hiphop">
+        <img src="img/img76.jpg" alt="MEGAN">
+        <h3>Megan Thee Stallion - MEGAN</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="MEGAN" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/img70.jpg" alt="True Blue">
+        <h3>Madonna - True Blue</h3>
+        <p>R$ 199,90</p>
+        <button class="adicionar" data-nome="True Blue" data-preco="199.90">Adicionar ao Carrinho</button>
+      </div>
+      
+      <div class="produto" data-genre="pop">
+        <img src="img/img69.jpg" alt="Voulez-Vous">
+        <h3>ABBA - Voulez-Vous</h3>
+        <p>R$ 209,90</p>
+        <button class="adicionar" data-nome="Voulez-Vous" data-preco="209.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="rock">
+        <img src="img/img67.jpg" alt="Queen II">
+        <h3>Queen - Queen II</h3>
+        <p>R$ 219,90</p>
+        <button class="adicionar" data-nome="Queen II" data-preco="219.90">Adicionar ao Carrinho</button>
+      </div>
+
+      <div class="produto" data-genre="pop">
+        <img src="img/img68.jpg" alt="Christina Aguilera">
+        <h3>Christina Aguilera - Christina Aguilera</h3>
+        <p>R$ 189,90</p>
+        <button class="adicionar" data-nome="Christina Aguilera" data-preco="189.90">Adicionar ao Carrinho</button>
+      </div>
+
+      </div>
+  </main>
+
+  <div id="modal-carrinho" class="modal">
+    <div class="conteudo-modal">
+      <h2>Seu Carrinho</h2>
+      <ul id="lista-carrinho"></ul>
+      <p id="total">Total: R$ 0,00</p>
+      <button id="finalizar">Finalizar Compra</button>
+      <button id="fechar">Fechar</button>
+    </div>
+  </div>
+
+ <div id="tela-login" class="modal">
+    <div class="conteudo-modal">
+        <h2 class="login-title">Cadastro Simples</h2>
+
+        <form class="login-form">
+            
+            <label>Nome:</label>
+            <input id="login-nome" type="text" placeholder="Seu nome completo" required> 
+            
+            <label>Data de nascimento:</label>
+            <input id="login-nascimento" type="date" required>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="playerYear">Sua Série:</label>
+                    <select id="playerYear" class="form-select" required>
+                        <option value="">Selecione o ano</option>
+                        <option value="1º Ano">1º Ano</option>
+                        <option value="2º Ano">2º Ano</option>
+                        <option value="3º Ano">3º Ano</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="playerClass">Turma:</label>
+                    <select id="playerClass" class="form-select" required>
+                        <option value="">Selecione a turma</option>
+                        <option value="A">A</option>
+                        <option value="A ADM">A ADM</option>
+                        <option value="B">B</option>
+                        <option value="B DS">B DS</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                        <option value="F">F</option>
+                    </select>
+                </div>
+            </div>
+            <div style="margin-top:1rem;">
+                <button type="submit" id="btn-entrar" class="btn-login">Confirmar Cadastro</button>
+                
+                <button type="button" id="btn-cancelar-login">Cancelar</button>
+            </div>
+            
+        </form>
+        
+        <p class="login-info" style="text-align:center; margin-top: 1rem;">
+            Se já tiver uma conta, entre em contato para acesso.
+        </p>
+    </div>
+</div>
+    
+  <div id="bem-vindo" class="bem-vindo">Bem-vindo(a)!</div>
+
+  <div id="modal-pagamento" class="modal">
+    <div class="conteudo-modal">
+      <h2>Pagamento</h2>
+
+      <p id="pagamento-total" style="font-weight: bold; margin-bottom: 1rem;">
+        Total: R$ 0,00
+      </p>
+
+      <label>Forma de pagamento:</label>
+      <select id="forma-pagamento">
+        <option value="pix">Pix (copia e cola)</option>
+        <option value="credito">Cartão de Crédito</option>
+        <option value="debito">Cartão de Débito</option>
+      </select>
+
+      <div id="pag-pix" style="display:none; margin-top:1rem;">
+        <p>Código copia e cola:</p>
+        <textarea id="pix-codigo" rows="4" style="width:100%; background:#222; color:#fff; padding:8px; border:1px solid #555;">
+00020126380014BR.GOV.BCB.PIX0136vinyl-dreams@pagamento.com5204000053039865406100.005802BR5925Vinyl Dreams Store6009São Paulo62070503***6304A1B2
+        </textarea>
+        <button id="copiar-pix" style="margin-top:0.5rem;">Copiar Código</button>
+      </div>
+
+      <div id="pag-credito" style="display:none; margin-top:1rem;">
+        <label>Número do cartão:</label>
+        <input type="text" id="cred-num" maxlength="16">
+
+        <label>Nome impresso no cartão:</label>
+        <input type="text" id="cred-nome">
+
+        <label>Validade:</label>
+        <input type="month" id="cred-valid">
+
+        <label>CVV:</label>
+        <input type="text" id="cred-cvv" maxlength="3">
+      </div>
+
+      <div id="pag-debito" style="display:none; margin-top:1rem;">
+        <label>Número do cartão:</label>
+        <input type="text" id="deb-num" maxlength="16">
+
+        <label>Nome impresso no cartão:</label>
+        <input type="text" id="deb-nome">
+
+        <label>Validade:</label>
+        <input type="month" id="deb-valid">
+      </div>
+
+      <button id="btn-confirmar-pagamento" style="margin-top:1rem;">Confirmar Pagamento</button>
+      <button id="btn-fechar-pagamento" style="margin-top:0.4rem;">Fechar</button>
+    </div>
+  </div>
+
+  <div id="modal-comprovante" class="modal">
+    <div class="conteudo-modal" style="text-align:center;">
+      <h2>Comprovante de Pagamento</h2>
+
+      <p id="comp-status" style="font-weight:bold; color:#4caf50;">PAGAMENTO APROVADO ✔</p>
+
+      <p><b>Nome:</b> <span id="comp-nome"></span></p>
+      <p><b>Valor:</b> <span id="comp-valor"></span></p>
+      <p><b>Data:</b> <span id="comp-data"></span></p>
+      <p><b>Transação:</b> <span id="comp-codigo"></span></p>
+
+      <button id="btn-fechar-comprovante" style="margin-top:1rem;">Fechar</button>
+    </div>
+  </div>
+
+  <div id="modal-dados-cliente" class="modal">
+    <div class="conteudo-modal">
+        <h2 class="login-title">Meus Dados</h2>
+
+        <p><b>Nome:</b> <span id="cliente-nome-exibir"></span></p>
+        <p><b>Nascimento:</b> <span id="cliente-nascimento-exibir"></span></p>
+        <p><b>Série:</b> <span id="cliente-serie-exibir"></span></p>
+        <p><b>Turma:</b> <span id="cliente-turma-exibir"></span></p>
+
+        <button id="btn-fechar-dados" style="margin-top: 1rem;">Fechar</button>
+    </div>
+</div>
+
+  <section id="sobre-nos" class="sobre-nos-section">
+    <h2 class="titulo-sobre">Sobre Nós</h2>
+
+    <div class="integrantes-container">
+
+      <div class="card-integrante">
+        <div class="foto-integrante">
+          <img src="img/emilly.jpg.jpeg" alt="Emilly Lobato">
+        </div>
+        <h3>Emilly Lobato</h3>
+        <p class="funcao">Designer & Identidade Visual</p>
+        <p class="descricao">
+          Responsável pela identidade visual do projeto, Emilly combina criatividade com estética moderna,
+          garantindo que cada detalhe visual do site represente a essência da nossa loja de vinis.
+        </p>
+      </div>
+
+      <div class="card-integrante">
+        <div class="foto-integrante">
+          <img src="img/julia.jpg.jpeg" alt="Julia Mendes">
+        </div>
+        <h3>Julia Mendes</h3>
+        <p class="funcao">Front-End & Experiência do Usuário</p>
+        <p class="descricao">
+          Dedicada à construção das interfaces e à experiência do usuário, Julia desenvolve páginas intuitivas,
+          modernas e acessíveis, garantindo uma navegação leve e agradável.
+        </p>
+      </div>
+
+      <div class="card-integrante">
+        <div class="foto-integrante">
+          <img src="img/yasmin.jpg.jpeg" alt="Yasmin Miastrello">
+        </div>
+        <h3>Yasmin Miastrello</h3>
+        <p class="funcao">Gestão & Organização do Projeto</p>
+        <p class="descricao">
+          Yasmin cuida da organização geral, garantindo que todas as etapas do projeto aconteçam com eficiência,
+          comunicação clara e planejamento bem estruturado.
+        </p>
+      </div>
+
+      <div class="card-integrante">
+        <div class="foto-integrante">
+          <img src="img/junior.jpg.jpeg" alt="Wildeberto Junior">
+        </div>
+        <h3>Wildeberto Junior</h3>
+        <p class="funcao">Desenvolvedor Back-End</p>
+        <p class="descricao">
+          Focado na parte estrutural do sistema, Wildeberto cuida do funcionamento interno do projeto,
+          garantindo que tudo seja rápido, seguro e estável por trás das telas.
+        </p>
+      </div>
+
+    </div>
+  </section>
+  
+ <!-- No seu index.html, dentro do body, você deve ter isso: -->
+<div id="modal-carrinho" class="modal">
+    <div class="modal-content">
+        <span class="fechar" id="fechar">&times;</span>
+        <h2>Seu Carrinho</h2>
+        <!-- ESTA É A LISTA QUE O JS PREENCHE -->
+        <ul id="lista-carrinho"> 
+            <!-- Os itens com as quantidades aparecem aqui dentro -->
+        </ul>
+        <div id="total">Total: R$ 0.00</div>
+        <button id="finalizar">Finalizar Compra</button>
+    </div>
+</div>
+  <footer>
+    <p>©️ 2025 Vinyl Dreams — Inspirado em Lady Gaga & The Weeknd</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

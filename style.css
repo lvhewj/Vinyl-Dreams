@@ -1,0 +1,886 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500&display=swap');
+
+/* ------------------------------------
+    PALETA DE CORES (Elegante e Centralizada)
+-------------------------------------- */
+:root {
+  --preto: #000;
+  --cinza-escuro: #111;
+  --cinza-medio: #1a1a1a;
+  --cinza-borda: #333;
+  --branco: #f5f5f5;
+
+  /* cores novas */
+  --vermelho: #b30000;
+  --vermelho-hover: #d40000;
+  --marrom: #4b2e19;
+  --marrom-claro: #6b3d22;
+}
+
+/* ----------- GERAL ----------- */
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, var(--preto), var(--cinza-escuro), var(--cinza-medio));
+  color: var(--branco);
+  transition: background 0.3s ease;
+}
+
+/* ----------- HEADER ----------- */
+
+header {
+  background-color: rgba(10, 10, 10, 0.95);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 2px solid var(--marrom);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  transition: 0.4s;
+}
+
+header:hover {
+  border-bottom-color: var(--vermelho);
+}
+
+header h1 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--branco);
+  margin: 0;
+  text-shadow: 0 0 8px var(--vermelho);
+}
+
+/* Nav */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--branco);
+  transition: 0.4s;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+nav a:hover {
+  color: var(--vermelho);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-3px);
+}
+
+/* ----------- HERO ----------- */
+
+#hero {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: radial-gradient(circle, var(--cinza-escuro), var(--preto));
+}
+
+#hero h2 {
+  font-size: 2rem;
+  color: #c9c9c9;
+  text-shadow: 0 0 6px var(--marrom);
+}
+
+/* ----------- PRODUTOS ----------- */
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.produto {
+  background-color: var(--cinza-escuro);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid var(--marrom);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+  transition: 0.4s;
+}
+
+.produto:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 18px var(--vermelho);
+  border-color: var(--vermelho);
+}
+
+.produto img {
+  width: 100%;
+  border-radius: 10px;
+  transition: 0.4s;
+}
+
+.produto img:hover {
+  transform: scale(1.05);
+}
+
+/* Botão de adicionar */
+
+button.adicionar {
+  background-color: var(--marrom);
+  border: none;
+  color: var(--branco);
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button.adicionar:hover {
+  background-color: var(--vermelho);
+  transform: scale(1.05);
+}
+
+button.adicionar:active {
+  transform: scale(0.95);
+  background-color: var(--vermelho-hover);
+}
+
+/* ----------- CARRINHO ----------- */
+
+#lista-carrinho li button.remover {
+  float: right;
+  background: transparent;
+  border: 1px solid var(--vermelho);
+  color: var(--vermelho);
+  padding: 0 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#lista-carrinho li button.remover:hover {
+  color: white;
+  background: var(--vermelho);
+}
+
+#total {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--vermelho);
+}
+
+/* ----------- MODAIS (BLOCO ANTIGO REMOVIDO PARA EVITAR CONFLITO) ----------- */
+
+/* ----------- MENSAGEM BEM-VINDO ----------- */
+
+.bem-vindo {
+  display: none;
+  position: fixed;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30, 30, 30, 0.95);
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--vermelho);
+  border-radius: 8px;
+  z-index: 40;
+}
+
+/* ----------- DROPDOWN ----------- */
+
+/* ----------- DROPDOWN ----------- */
+
+.dropdown {
+    /* Define o contexto para o posicionamento absoluto do menu */
+    position: relative;
+}
+
+.dropdown-menu {
+    /* Estado inicial: Escondido */
+    display: none;
+    
+    position: absolute;
+    top: 100%; /* Coloca o menu logo abaixo do link Gêneros */
+    left: 0;
+    
+    background: var(--cinza-escuro);
+    border: 1px solid var(--marrom);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    min-width: 140px;
+    z-index: 5;
+    
+    /* Adicionei uma transição suave para um efeito mais agradável */
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.dropdown-menu li {
+    display: block;
+    padding: 0;
+    border-bottom: 1px solid #222;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px;
+    color: var(--branco);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.dropdown-menu a:hover {
+    background: var(--marrom);
+    color: var(--vermelho);
+}
+
+/* REGRA CRÍTICA: Mostra o menu quando o mouse passa sobre o item <li> pai */
+.dropdown:hover .dropdown-menu { 
+    display: block;
+}
+
+/* Opcional: Se quiser que o menu também funcione no clique, mantenha esta linha: */
+.dropdown-menu.active { 
+    display: block !important;
+}
+/* ------------------------------------
+    SOBRE NÓS
+-------------------------------------- */
+
+.sobre-nos-section {
+  padding: 50px 20px;
+  background: var(--cinza-escuro);
+  color: white;
+  text-align: center;
+}
+
+.titulo-sobre {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  animation: fadeIn 1s;
+  color: var(--vermelho);
+}
+
+.integrantes-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.card-integrante {
+  background: var(--cinza-escuro);
+  border: 1px solid var(--marrom);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  color: var(--branco);
+  transition: 0.4s;
+}
+
+.card-integrante:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 12px var(--vermelho);
+  border-color: var(--vermelho);
+}
+
+.foto-integrante img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--marrom);
+  transition: 0.4s;
+}
+
+.foto-integrante img:hover {
+  border-color: var(--vermelho);
+  transform: scale(1.08);
+}
+
+.card-integrante.emilly img { height: 330px; }
+.card-integrante.julia img { height: 300px; }
+.card-integrante.yasmin img { height: 320px; }
+.card-integrante.wildeberto img { height: 350px; }
+
+.funcao {
+  font-weight: bold;
+  color: var(--vermelho);
+  margin-top: 5px;
+  margin-bottom: 8px;
+}
+
+.descricao {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-top: 10px;
+}
+
+.card-integrante h3 {
+  margin-top: 10px;
+  font-size: 1.3rem;
+}
+
+/* Animações */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes subir { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* ----------- RESPONSIVO ----------- */
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+  nav ul {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+  #hero {
+    padding: 3rem 1rem;
+  }
+  .grade-produtos {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .integrantes-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------
+      MODAIS ESTILIZADOS (NOVA VERSÃO AJUSTADA)
+---------------------------- */
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.65);
+  animation: fadeModalBg 0.3s ease;
+  overflow: hidden;
+}
+
+@keyframes fadeModalBg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.conteudo-modal {
+  background: linear-gradient(180deg, #0c0c0c, #161616);
+  margin: 40px auto;
+  padding: 1.4rem;
+  border-radius: 14px;
+  width: 92%;
+  max-width: 420px;
+  max-height: 85vh;
+  overflow-y: auto;
+
+  border: 2px solid rgba(178, 0, 0, 0.6);
+  box-shadow: 0 0 18px rgba(178, 0, 0, 0.4);
+
+  animation: zoomModal 0.35s ease;
+}
+
+@keyframes zoomModal {
+  from {
+    transform: scale(0.87);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.conteudo-modal h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--vermelho);
+  text-shadow: 0 0 8px rgba(178, 0, 0, 0.5);
+}
+
+/* ---------------------------
+        INPUTS
+---------------------------- */
+
+.conteudo-modal input,
+.conteudo-modal select,
+.conteudo-modal textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  background: #0f0f0f;
+  border: 1px solid var(--marrom);
+  color: var(--branco);
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.conteudo-modal input:focus,
+.conteudo-modal select:focus,
+.conteudo-modal textarea:focus {
+  outline: none;
+  border-color: var(--vermelho);
+  box-shadow: 0 0 10px rgba(178, 0, 0, 0.5);
+}
+
+/* ---------------------------
+      BOTÕES DOS MODAIS
+---------------------------- */
+
+.conteudo-modal button {
+  width: 100%;
+  background: var(--marrom);
+  border: 1px solid var(--marrom);
+  color: var(--branco);
+  padding: 0.8rem;
+  margin-top: 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.35s;
+}
+
+.conteudo-modal button:hover {
+  background: var(--vermelho);
+  border-color: var(--vermelho);
+  transform: scale(1.03);
+  box-shadow: 0 0 12px rgba(178, 0, 0, 0.5);
+}
+
+.conteudo-modal button:active {
+  transform: scale(0.96);
+}
+
+/* Botões lado a lado */
+#btn-entrar, #btn-cancelar-login {
+  width: 48%;
+  display: inline-block;
+}
+
+/* ---------------------------
+      LISTA DO CARRINHO
+---------------------------- */
+
+#lista-carrinho li {
+  padding: 6px;
+  border-bottom: 1px solid #333;
+}
+
+#lista-carrinho li button.remover {
+  float: right;
+  border-color: var(--vermelho);
+  color: var(--vermelho);
+}
+
+#lista-carrinho li button.remover:hover {
+  color: #fff;
+  background: var(--vermelho);
+}
+
+/* ---------------------------
+    COMPROVANTE MODAL
+---------------------------- */
+
+#modal-comprovante .conteudo-modal {
+  text-align: center;
+  border-color: var(--vermelho);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+}
+
+#comp-status {
+  color: #32d15b;
+  font-size: 1.1rem;
+  text-shadow: 0 0 6px rgba(50, 209, 91, 0.4);
+}
+
+/* ----------- PRODUTOS (CÓDIGO CORRIGIDO PARA ALINHAMENTO) ----------- */
+
+#produtos h2 {
+    /* Centraliza o título "Discos em Destaque" */
+    text-align: center;
+    color: var(--vermelho);
+    text-shadow: 0 0 10px rgba(179, 0, 0, 0.4);
+    margin-top: 2rem;
+}
+
+.grade-produtos {
+  /* Mantém o grid responsivo */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.produto {
+  /* O MAIS IMPORTANTE: Define uma altura fixa para evitar desalinhamento */
+  min-height: 400px; /* Garante altura mínima para todos os cards */
+  max-height: 480px; /* Altura máxima para títulos longos. Ajuste conforme precisar. */
+
+  background-color: var(--cinza-escuro);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid var(--marrom);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+  transition: 0.4s;
+  
+  /* Uso de Flexbox para alinhar o conteúdo interno verticalmente */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Distribui o espaço entre a imagem, texto e botão */
+  align-items: center; /* Centraliza itens horizontalmente */
+}
+
+.produto:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 18px var(--vermelho);
+  border-color: var(--vermelho);
+}
+
+.produto img {
+  width: 100%;
+  max-width: 180px; /* Define um tamanho máximo consistente para a imagem */
+  height: auto;
+  border-radius: 10px;
+  transition: 0.4s;
+  flex-shrink: 0; /* Impede que a imagem encolha se o título for muito longo */
+  margin-bottom: 10px;
+}
+
+.produto img:hover {
+  transform: scale(1.05);
+}
+
+/* Garante que o título do álbum tenha espaço consistente */
+.produto h3 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    min-height: 2.8em; /* Define uma altura mínima para 2 linhas de texto */
+    /* Estas propriedades limitam o título a no máximo duas linhas */
+    overflow: hidden; 
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.produto p {
+    margin: 5px 0 10px 0; /* Espaçamento para o preço */
+}
+
+/* Botão de adicionar */
+
+button.adicionar {
+  background-color: var(--marrom);
+  border: none;
+  color: var(--branco);
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  transition: 0.3s;
+  flex-shrink: 0; /* Impede que o botão encolha */
+}
+
+button.adicionar:hover {
+  background-color: var(--vermelho);
+  transform: scale(1.05);
+}
+
+button.adicionar:active {
+  transform: scale(0.95);
+  background-color: var(--vermelho-hover);
+}
+
+/* ---------------------------
+      LISTA DO CARRINHO
+---------------------------- */
+
+#lista-carrinho {
+    list-style: none;
+    padding: 0;
+}
+
+#lista-carrinho li {
+    padding: 10px 0; /* Mais espaçamento */
+    border-bottom: 1px solid var(--cinza-borda);
+    display: flex;
+    justify-content: space-between; /* Alinha nome/preço à esquerda e botão à direita */
+    align-items: center; /* Centraliza verticalmente */
+    font-size: 0.95rem;
+    line-height: 1.2;
+}
+
+#lista-carrinho li:last-child {
+    border-bottom: none; /* Remove a borda do último item */
+}
+
+/* Garante que o nome do item e o preço fiquem juntos */
+#lista-carrinho li span {
+    display: inline-block;
+    max-width: 70%; 
+}
+
+/* Estiliza o botão remover para se destacar mais sutilmente */
+#lista-carrinho li button.remover {
+    float: none; /* Remove o float antigo */
+    width: auto;
+    padding: 2px 8px;
+    margin: 0;
+    border: 1px solid var(--marrom-claro);
+    color: var(--marrom-claro);
+    background: transparent;
+    font-weight: normal;
+    transition: 0.2s;
+}
+
+#lista-carrinho li button.remover:hover {
+    color: var(--branco);
+    background: var(--vermelho);
+    border-color: var(--vermelho);
+    transform: none; /* Remove transform para manter o alinhamento */
+    box-shadow: none;
+}
+
+/* Estilização do Total */
+#total {
+    border-top: 2px solid var(--marrom);
+    padding-top: 1rem;
+    text-align: right; /* Alinha o total à direita */
+    font-size: 1.2rem;
+}
+
+/* CÓDIGO CSS */
+#floating-cart-icon {
+    /* Posição Fixa na tela */
+    position: fixed;
+    bottom: 20px; /* Distância de 20px da parte inferior */
+    right: 20px;  /* Distância de 20px da parte direita */
+    
+    /* Estilização básica do ícone/botão */
+    background-color: #007bff; /* Cor de fundo - Azul de exemplo */
+    color: white; /* Cor do texto/ícone */
+    padding: 15px; /* Espaçamento interno */
+    border-radius: 50%; /* Faz o elemento ser um círculo */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para dar destaque */
+    
+    /* Para garantir que o carrinho fique sobre outros elementos */
+    z-index: 1000; 
+    
+    /* Estilo do link */
+    text-decoration: none;
+    font-size: 24px; /* Tamanho do ícone/emoji */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s; /* Transição suave para o hover */
+}
+
+/* Efeito de HOVER (quando o mouse passa por cima) */
+#floating-cart-icon:hover {
+    background-color: #0056b3; /* Uma cor um pouco mais escura */
+    transform: scale(1.05); /* Um pequeno zoom para indicar que é clicável */
+}
+
+/* Estilização do contador de itens (o número) */
+#cart-item-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: red; /* Cor de destaque para o número */
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+    line-height: 1;
+}
+
+/* --- ESTILO PARA O NOVO SELETOR DE QUANTIDADE NO CARRINHO (Ajustado) --- */
+
+/* Mantém o layout flexível para os itens da lista */
+.item-carrinho-li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* O container principal do seletor */
+.seletor-quantidade {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 90px; /* Largura total menor */
+    margin: 0 10px; 
+}
+
+/* O campo de input central (agora parece apenas texto) */
+.quantidade-input {
+    width: 30px; 
+    text-align: center;
+    border: none; /* Remove a borda interna */
+    padding: 4px 0;
+    font-size: 14px;
+    background-color: transparent; /* Fundo transparente */
+    
+    /* Remove as setas/spinners em todos os navegadores */
+    -webkit-appearance: none; /* Chrome, Safari, Edge */
+    -moz-appearance: textfield; /* Firefox */
+    margin: 0;
+}
+
+/* Os botões de + e - */
+.btn-quantidade {
+    background-color: #f9f9f9;
+    border: none;
+    padding: 4px 8px; 
+    cursor: pointer;
+    font-size: 14px;
+    height: 100%;
+}
+
+.btn-quantidade:hover {
+    background-color: #e9e9e9;
+}
+
+/* Adiciona bordas arredondadas apenas nas extremidades externas do conjunto */
+.btn-quantidade.diminuir {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.btn-quantidade.aumentar {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+
+/* Garante que o botão de remover continue pequeno */
+.remover {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.remover:hover {
+    background-color: #e60000;
+}
+
+/* Ajustes de layout para os outros spans no item do carrinho */
+.nome-album-carrinho {
+    flex-grow: 1; 
+    margin-right: 10px;
+}
+
+.preco-unitario-carrinho, .subtotal-item-carrinho {
+    width: 80px; 
+    text-align: right;
+/* ---------------------------
+    AJUSTE COMPLETO PARA HERO COM GIF À ESQUERDA
+---------------------------- */
+
+/* Configuração da seção HERO */
+#hero {
+    text-align: left; /* Alinhamento geral do texto */
+    padding: 4rem 2rem;
+    background: radial-gradient(circle, var(--cinza-escuro), var(--preto));
+    
+    /* Adiciona Flexbox para controlar o layout interno de forma mais fácil */
+    display: flex;
+    flex-direction: column; /* Coloca os elementos um abaixo do outro por padrão */
+    align-items: center; /* Centraliza horizontalmente (necessário para layout de item) */
+}
+
+/* O NOVO CONTÊINER que vai agrupar o GIF e o TEXTO na mesma linha */
+.hero-content {
+    display: flex; /* Coloca o GIF e o restante do conteúdo na mesma linha */
+    align-items: flex-start; /* Alinha o topo do GIF com o topo do texto */
+    width: 100%;
+    max-width: 800px; /* Limita a largura para melhor visualização */
+    margin: 0 auto; /* Centraliza o contêiner de conteúdo */
+}
+
+/* ------------------------------------
+    ESTILO PARA O GIF DE VINIL NO HERO (VERSÃO 3: FORÇADA À ESQUERDA)
+-------------------------------------- */
+
+/* Configuração da seção HERO (Garante alinhamento de contêiner) */
+#hero {
+    padding: 4rem 2rem;
+    background: radial-gradient(circle, var(--cinza-escuro), var(--preto));
+    /* Reseta o alinhamento central */
+    text-align: left !important;
+    
+    /* Configuração Flexbox para o alinhamento principal */
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+}
+
+/* O Contêiner que alinha o GIF e o Texto */
+.hero-content {
+    display: flex; /* Alinha o GIF e o texto lado a lado */
+    align-items: flex-start; /* Alinha pelo topo */
+    width: 100%;
+    max-width: 800px; /* Largura máxima do conteúdo */
+    margin: 0 auto; /* Centraliza o bloco de conteúdo na tela */
+    text-align: left;
+}
+
+/* Estilo para o GIF (pequeno e à esquerda) */
+#gif-vinil {
+    /* NOVO TAMANHO: Super pequeno para garantir o espaço */
+    max-width: 100px !important; 
+    height: auto !important;
+    
+    /* Margem para separá-lo do texto */
+    margin-right: 1.2rem !important;
+    margin-bottom: 0.5rem !important;
+    margin-top: 0 !important;
+    
+    /* Remove margens auto */
+    display: block !important;
+    
+    /* Mantém os efeitos visuais */
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.2); 
+    
+    /* Garante que ele mantenha o tamanho */
+    flex-shrink: 0;
+}
+
+/* Estilo para os textos (garante que usem o espaço restante) */
+.hero-content div {
+    /* O texto ocupa o resto do espaço */
+    flex-grow: 1;
+}
+
+#hero h2, #hero p {
+    text-align: left !important; /* Força o alinhamento do texto interno */
+    margin: 0 !important; /* Remove margens extras que podem empurrar o layout */
+    padding: 0 !important;
+}
